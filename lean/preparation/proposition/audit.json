@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty block-index set yields a zero-dimensional operator with radius zero, excluded by the positive-radius premise.",
+      "clause": "block-data",
+      "conclusion": "The two bounds concern a square operator on precisely the finite-dimensional real block space specified in the manuscript.",
+      "definitions": "The dependent pair of a block index and a coordinate within that block indexes the indicated real direct sum.",
+      "dependencies": "The sigma type and Fin indexing express a finite block decomposition using ordinary Mathlib matrices.",
+      "hypotheses": "Admissible requires every n i to be positive, so individual indexed blocks are nonempty.",
+      "nonvacuity": "Two blocks of dimension one provide admissible block coordinates for the fixed upstream example.",
+      "quantifiers": "Q1 and Q2 each range over every natural block count, block-size function, and real square matrix on those coordinates.",
+      "scope_and_credit": "Page 31 introduces a real square iteration matrix partitioned by compute nodes, and page 32 repeats the partition in Open Problem 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original first clause writes lambda < 1, while the second specifies (0,1). The common positive domain is stated explicitly in the frozen manuscript.",
+      "clause": "radius-domain",
+      "conclusion": "Every consequent evaluates a bound on the delayed spectral radius using the same synchronous spectral radius lambda.",
+      "definitions": "The radius definition uses spectralRadius over ℂ on the entrywise algebraMap from ℝ to ℂ, with extended nonnegative values.",
+      "dependencies": "ENNReal.ofReal embeds the positive finite real radius into the value type of Mathlib spectralRadius.",
+      "hypotheses": "The common interval of the frozen statement is strict at zero and one, and the original radius equals the supplied lambda.",
+      "nonvacuity": "The registered witness has synchronous radius exactly one half and lies strictly inside the specified interval.",
+      "quantifiers": "Both alternatives quantify over the real parameter lambda along with the matrix and require the equality in Admissible.",
+      "scope_and_credit": "Page 32 prints p(M) in the first clause. Page 31 and Lemmas 6.1 and 6.2 establish that the intended quantity is the spectral radius rho(M).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero, multiple blocks admit no positive remote delay; a single block has only the zero local delay. A cap may exceed the actual maximum.",
+      "clause": "delay-pattern",
+      "conclusion": "The radius bounds are required uniformly over all fixed arrays obeying this condition.",
+      "definitions": "The delay delta ji denotes information from source block j reaching destination block i. The quantified names i and j in Admissible range over both orientations.",
+      "dependencies": "The source model and Lemma 6.1 allow nonnegative delays. The positive remote patterns form an explicitly stated subset of that model.",
+      "hypotheses": "Diagonal delays are zero and every distinct-block delay is at least one and at most k, as the positive [k] convention specifies.",
+      "nonvacuity": "At k equal to one and two scalar blocks, both remote entries equal one and both diagonals equal zero.",
+      "quantifiers": "The universal data include every natural delay cap k and every array of natural delays on ordered block pairs.",
+      "scope_and_credit": "Page 32 uses [k] with zero diagonal and page 33 also discusses patterns with zero remote delays. This registration makes its positive remote convention explicit and a refutation there also refutes the broader universal proposals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero the history has one slot and no shift rows. For larger caps, extra old slots are allowed by the radius invariance of Lemma 6.1.",
+      "clause": "history-operator",
+      "conclusion": "Matrix-vector multiplication in the newest slot is the displayed sum of M_ij acting on x_j at time t minus delta_ji. The remaining slots store earlier iterates.",
+      "definitions": "The newest output has row slot zero. Its matrix entry reads the source slot indexed by delta source-block destination-block. Older output slots copy the preceding slot by an identity coordinate condition.",
+      "dependencies": "The source defines this linear operator on R^((κ+1)n) on page 31. Lemma 6.1 identifies the same spectral radius for any sufficient history cap.",
+      "hypotheses": "Every permitted delay is within the history indexed by Fin (k+1), because diagonal delays equal zero and remote delays are bounded by k.",
+      "nonvacuity": "With two unit-sized blocks and k equal to one, there are four history coordinates as in the fixed upstream example.",
+      "quantifiers": "For each admissible matrix and delay array, the history map is determined on all k+1 slots and all finite block coordinates.",
+      "scope_and_credit": "The recurrence and delay orientation are Ortiz Marrero and Young’s fixed-delay model, including the newest-first history order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural k gives a positive denominator even at zero. For every admissible lambda the power lies between zero and one.",
+      "clause": "power-bound",
+      "conclusion": "The consequent is the same non-strict upper bound with exponent one divided by k plus one as in the first clause of Open Problem 6.1.",
+      "definitions": "The delayed operator is asyncMatrix M δ k, the spectral radius is radius, and the displayed power is real exponentiation with real exponent 1/(k+1).",
+      "dependencies": "The comparison uses ENNReal.ofReal of the real power, and Lemma 6.1 allows the history cap in the frozen notation.",
+      "hypotheses": "All data must satisfy Admissible, including positive synchronous radius strictly below one and the explicit positive remote delay convention.",
+      "nonvacuity": "The fixed example has lambda one half, k one, and delayed radius at least five quarters, so the universal question has meaningful admissible instances.",
+      "quantifiers": "Q1 universally quantifies block count, block dimensions, cap, real matrix, delay array and lambda before the admissibility implication.",
+      "scope_and_credit": "This is the first clause of page 32. Lemma 6.2 derives equality for uniform delay on all nonzero blocks, a distinct hypothesis that the open question generalizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values of the total function outside (0,1) are immaterial and may be supplied by extension of a function defined on the indicated domain. All natural k are included.",
+      "clause": "uniform-bound",
+      "conclusion": "The delayed radius must be at most f lambda k, which is strictly below one at each admissible parameter.",
+      "definitions": "The total real function with a natural second argument represents a function on the positive open interval by restriction. The first conjunct enforces the strict open-interval range exactly there.",
+      "dependencies": "The restriction and extension of the function only uses its values on the specified domain. ENNReal.ofReal preserves the ordering at positive outputs.",
+      "hypotheses": "The range condition holds for every positive lambda less than one and every natural k. The upper bound holds for the same Admissible data as Q1.",
+      "nonvacuity": "The upstream example at the interior parameter pair (one half, one) forces any proposed f there to be at least five quarters, violating its range.",
+      "quantifiers": "The existential f precedes every universal datum, so all matrices and delays at the same lambda and k must share a single bound.",
+      "scope_and_credit": "The second question on page 32 asks for a function depending solely on the original radius and delay cap. The quantifier ordering preserves this uniformity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An affirmative Q1 supplies a subunit power function on the stipulated interval. If Q1 fails, the combined target reduces to Q2 as in the second question.",
+      "clause": "combined-direction",
+      "conclusion": "The affirmative target is Q1 or Q2, expressing whether either sequentially proposed bound exists. Negating it establishes that both alternatives fail.",
+      "definitions": "Q1 means the specific power upper bound and Q2 means existence of a uniform strictly subunit bound.",
+      "dependencies": "The fixed upstream claim is defined by the same disjunction, and its result theorem has type ¬ claim. The solution cites that declaration with its revision pinned.",
+      "hypotheses": "Both use the same positive-radius and positive remote-delay domain, as the manuscript expressly records.",
+      "nonvacuity": "The fixed admissible two-block example violates both proposed bounds with the same synchronous parameters.",
+      "quantifiers": "The two propositions retain their respective universal and existential-universal quantifiers inside the disjunction.",
+      "scope_and_credit": "Both clauses on page 32 are attributed to the authors of section 6, Ortiz Marrero and Young. The later TrureTuring refutation is credited separately. The sufficiently-small-radius conjecture on page 33 has a different exponent and quantifier scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4bca46714359ca5d0441110c5673c9e5b1128dcc76af52372f0692e55162bc8",
+  "repository": "lean4human/L4H-20261209-220304-1301-OrtizMarreroYoungAsynchronyBounds61",
+  "reviewer_operation": "site-review-03MR9_F3AjiibQGWJhjnPrrNCXPKnxLLgxb9qCR-8Bc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete p. 32 Open Problem 6.1 comprises two successive questions. The frozen README spells out the positive-radius and positive-remote-delay convention, the source p. 31 update formula and history shift, the complex spectral radius, the universal power bound, the uniform subunit function and the disjunction. Each clause is anchored in exact README and Target substrings. Page 32 Lemma 6.1 justifies choosing the cap as history length. The specified restrictions are explicit and the fixed witness refutes both bounds even on that domain. The distinct experimental conjecture on p. 33 is recorded separately, including its sufficiently-small-radius qualification.",
+  "source_digest": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20",
+  "target_id": "proposition"
+}
