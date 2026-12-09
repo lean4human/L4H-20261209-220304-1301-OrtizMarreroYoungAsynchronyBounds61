@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220304-1301-OrtizMarreroYoungAsynchronyBounds61",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M$ be a real square matrix partitioned into an $\\ell\\times\\ell$ array of blocks on $\\mathbb{R}^{n_1}\\oplus\\cdots\\oplus\\mathbb{R}^{n_\\ell}$, with $n_i>0$ and spectral radius $\\lambda=\\rho(M)\\in(0,1)$. Let $k\\in\\mathbb{N}$. Write $\\delta_{ji}$ for the integer delay from block $j$ to block $i$. Assume $\\delta_{ii}=0$ and $1\\le\\delta_{ji}\\le k$ for $j\\ne i$.\n\nThe history operator $M^{(\\delta,k)}$ acts on $(x(t),x(t-1),\\ldots,x(t-k))$. It updates the first slot by the rule\n$$\nx_i(t+1)=\\sum_{j=1}^{\\ell}M_{ij}x_j(t-\\delta_{ji})\n$$\nand shifts each of the first $k$ old slots one place back. Spectral radii are computed over $\\mathbb{C}$.\n\n1. Does $\\rho(M^{(\\delta,k)})\\le\\lambda^{1/(k+1)}$ hold for every such choice of blocks, matrix and delays?\n2. If the first bound fails, is there a single function $f\\colon(0,1)\\times\\mathbb{N}\\to(0,1)$ such that $\\rho(M^{(\\delta,k)})\\le f(\\lambda,k)$ for every such choice?\n\nThe target is the disjunction of these two bounds.",
+          "title": "Spectral-radius bounds for asynchronous iteration with positive inter-block delays (Open Problem 6.1)",
+          "value": "The questions ask whether the synchronous spectral radius and a bound on communication delay alone guarantee stability of the asynchronous iteration. The first bound would also control the asymptotic convergence rate."
+        },
+        "zh": {
+          "statement": "设 $M$ 是实方阵，按 $\\mathbb{R}^{n_1}\\oplus\\cdots\\oplus\\mathbb{R}^{n_\\ell}$ 分成 $\\ell\\times\\ell$ 个块，其中 $n_i>0$，且谱半径 $\\lambda=\\rho(M)\\in(0,1)$。设 $k\\in\\mathbb{N}$。令 $\\delta_{ji}$ 为从第 $j$ 块到第 $i$ 块的整数延迟，满足 $\\delta_{ii}=0$，且当 $j\\ne i$ 时有 $1\\le\\delta_{ji}\\le k$。\n\n历史算子 $M^{(\\delta,k)}$ 作用于 $(x(t),x(t-1),\\ldots,x(t-k))$。它按下式更新第一个位置\n$$\nx_i(t+1)=\\sum_{j=1}^{\\ell}M_{ij}x_j(t-\\delta_{ji})\n$$\n并将原状态的前 $k$ 个位置各后移一位。谱半径在复数域 $\\mathbb{C}$ 上计算。\n\n1. 是否对所有这样的分块、矩阵和延迟都有 $\\rho(M^{(\\delta,k)})\\le\\lambda^{1/(k+1)}$？\n2. 若第一问的上界不成立，是否存在同一个函数 $f\\colon(0,1)\\times\\mathbb{N}\\to(0,1)$，使得对所有这样的分块、矩阵和延迟都有 $\\rho(M^{(\\delta,k)})\\le f(\\lambda,k)$？\n\nLean 目标为这两个上界命题的析取。",
+          "title": "异步迭代在正块间延迟下的谱半径上界（开放问题 6.1）",
+          "value": "这两问考察能否仅凭同步迭代的谱半径和通信延迟上界保证异步迭代的稳定性。若第一问的上界成立，它还会给出渐近收敛速率的控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Carlos Ortiz Marrero",
+          "Stephen J. Young"
+        ],
+        "locator": "§6 (Price of Asynchrony), Open Problem 6.1, p. 32, both clauses. The history operator is defined on p. 31.",
+        "path": "README.md",
+        "prior_credit": "Ortiz Marrero and Young compute the exact radius for uniform delay on all nonzero blocks in Lemma 6.2 (p. 32). TrureTuring later formalized a counterexample to both alternatives of Open Problem 6.1.",
+        "revision": "b1c1c7ed7b5454193fa8584237a26a7ed1d3562a",
+        "sha256": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20"
+      },
+      "state": "preparing",
+      "target_digest": "ce5c29a410d3e8b364695829b5ddcf81ac3b47ce6ab853763330a7e3cdc6b7e6"
+    }
+  }
 }
