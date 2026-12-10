@@ -24,6 +24,30 @@
           "value": "这两问考察能否仅凭同步迭代的谱半径和通信延迟上界保证异步迭代的稳定性。若第一问的上界成立，它还会给出渐近收敛速率的控制。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero cap leaves no admissible positive inter-block delays with multiple blocks. A one-block history has zero local delay. Empty block coordinates have zero radius, excluded by the positive-domain condition. A history cap need only bound all delays.",
+        "correspondence": {
+          "conclusion": "The first question uses a non-strict upper bound lambda^(1/(k+1)). The second requires a single f of lambda and k with range strictly between zero and one and the same upper-bound direction.",
+          "correspondence": "The definitions Vtx, asyncMatrix, radius and Admissible implement the frozen model. Q1 and Q2 preserve the universal data and the outer existential function respectively. wishpool_target_prop is Q1 ∨ Q2.",
+          "definitions": "Finite block coordinates use dependent pairs, delays use ordered source/destination indices, histories use Fin (k+1) with newest slot zero, and spectral radius is taken after complexification.",
+          "hypotheses": "A real square matrix has positive block dimensions, synchronous spectral radius lambda in (0,1), zero local delays and positive remote delays bounded above by k.",
+          "reviewer": "site-review-03MR9_F3AjiibQGWJhjnPrrNCXPKnxLLgxb9qCR-8Bc",
+          "scope": "The manuscript explicitly fixes the common positive interval and positive remote-delay reading of [k]. Its refutation also applies to the broader source model. The p. 33 conjecture for sufficiently small radius and exponent 1/max δ is a separate question.",
+          "source_statement": "Open Problem 6.1 on p. 32 asks for a universal power bound and then a uniform subunit function. The frozen manuscript expressly takes their disjunction on the positive-radius, positive-remote-delay domain."
+        },
+        "dependencies": "Page 31 gives the history operator, and Lemma 6.1 identifies the radius for sufficient history length. The frozen target uses Mathlib finite matrices and complex spectral radius. Lemma 6.2 is credited for the uniform-delay case.",
+        "domains": "All finite real block matrices on the specified index type and natural delay arrays are included subject to Admissible. The second function is total on ℝ × ℕ with its range and bound constrained on (0,1) × ℕ.",
+        "evidence": {
+          "audit_sha256": "9b7d31f27b5b3a26e522b245e31d06dd773b7f2160187b7df93fed790e58321f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4bca46714359ca5d0441110c5673c9e5b1128dcc76af52372f0692e55162bc8"
+        },
+        "nonvacuity": "The fixed upstream certificate uses two scalar blocks, positive unit remote delays, k = 1 and lambda = 1/2. Its delayed radius is at least 5/4, which violates both proposed upper bounds.",
+        "preparer": "site-publication-b1c1c7ed7b5454193fa8584237a26a7ed1d3562a",
+        "reviewer": "site-review-03MR9_F3AjiibQGWJhjnPrrNCXPKnxLLgxb9qCR-8Bc",
+        "source_sha256": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20",
+        "target_digest": "ce5c29a410d3e8b364695829b5ddcf81ac3b47ce6ab853763330a7e3cdc6b7e6"
+      },
       "source": {
         "authors": [
           "Carlos Ortiz Marrero",
@@ -35,7 +59,7 @@
         "revision": "b1c1c7ed7b5454193fa8584237a26a7ed1d3562a",
         "sha256": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce5c29a410d3e8b364695829b5ddcf81ac3b47ce6ab853763330a7e3cdc6b7e6"
     }
   }

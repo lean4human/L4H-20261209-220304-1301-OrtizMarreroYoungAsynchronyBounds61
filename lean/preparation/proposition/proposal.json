@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a real square matrix partitioned into an $\\ell\\times\\ell$ array of blocks on $\\mathbb{R}^{n_1}\\oplus\\cdots\\oplus\\mathbb{R}^{n_\\ell}$, with $n_i>0$",
+      "id": "block-data",
+      "lean_fragment": "abbrev AsynchronySpectralRadius.Vtx {ℓ : ℕ} (n : Fin ℓ → ℕ) := Σ i : Fin ℓ, Fin (n i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and spectral radius $\\lambda=\\rho(M)\\in(0,1)$.",
+      "id": "radius-domain",
+      "lean_fragment": "0 < lambda ∧ lambda < 1 ∧ AsynchronySpectralRadius.radius M = ENNReal.ofReal lambda",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\delta_{ii}=0$ and $1\\le\\delta_{ji}\\le k$ for $j\\ne i$.",
+      "id": "delay-pattern",
+      "lean_fragment": "(∀ i, δ i i = 0) ∧\n    (∀ i j, i ≠ j → 1 ≤ δ i j ∧ δ i j ≤ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The history operator $M^{(\\delta,k)}$ acts on $(x(t),x(t-1),\\ldots,x(t-k))$. It updates the first slot by the rule\n$$\nx_i(t+1)=\\sum_{j=1}^{\\ell}M_{ij}x_j(t-\\delta_{ji})\n$$\nand shifts each of the first $k$ old slots one place back.",
+      "id": "history-operator",
+      "lean_fragment": "fun rp sq =>\n    if rp.1.val = 0 then\n      if sq.1.val = δ sq.2.1 rp.2.1 then M rp.2 sq.2 else 0\n    else if sq.1.val + 1 = rp.1.val ∧ sq.2 = rp.2 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Does $\\rho(M^{(\\delta,k)})\\le\\lambda^{1/(k+1)}$ hold for every such choice of blocks, matrix and delays?",
+      "id": "power-bound",
+      "lean_fragment": "AsynchronySpectralRadius.Admissible ℓ n k M δ lambda →\n      AsynchronySpectralRadius.radius (AsynchronySpectralRadius.asyncMatrix M δ k) ≤\n        ENNReal.ofReal (lambda ^ ((1 : ℝ) / (k + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If the first bound fails, is there a single function $f\\colon(0,1)\\times\\mathbb{N}\\to(0,1)$ such that $\\rho(M^{(\\delta,k)})\\le f(\\lambda,k)$ for every such choice?",
+      "id": "uniform-bound",
+      "lean_fragment": "∃ f : ℝ → ℕ → ℝ,\n    (∀ lambda k, 0 < lambda → lambda < 1 → 0 < f lambda k ∧ f lambda k < 1) ∧\n    ∀ (ℓ : ℕ) (n : Fin ℓ → ℕ) (k : ℕ)\n      (M : Matrix (AsynchronySpectralRadius.Vtx n) (AsynchronySpectralRadius.Vtx n) ℝ)\n      (δ : Fin ℓ → Fin ℓ → ℕ) (lambda : ℝ),\n      AsynchronySpectralRadius.Admissible ℓ n k M δ lambda →\n        AsynchronySpectralRadius.radius (AsynchronySpectralRadius.asyncMatrix M δ k) ≤ ENNReal.ofReal (f lambda k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The target is the disjunction of these two bounds.",
+      "id": "combined-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop := AsynchronySpectralRadius.Q1 ∨ AsynchronySpectralRadius.Q2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1c1c7ed7b5454193fa8584237a26a7ed1d3562a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the two affirmative answers as a disjunction, with positive synchronous radius and positive remote delays explicitly specified. The fixed TrureTuring example refutes both on this domain, hence also the unrestricted universal bounds containing it.",
+      "credit": "Carlos Ortiz Marrero and Stephen J. Young, section 6 of Aksoy et al., arXiv:2303.11464v1, 20 March 2023, Open Problem 6.1 (p. 32), with the history model on p. 31 and the uniform-nonzero-block delay case in Lemma 6.2. TrureTuring supplies the later fixed formal counterexample.",
+      "motivation": "Communication delays change the convergence of distributed linear iterations. The authors ask whether the original spectral radius and a delay cap alone control the delayed spectral radius and guarantee stability.",
+      "statement": "Let $M$ be a real square matrix partitioned into an $\\ell\\times\\ell$ array of blocks on $\\mathbb{R}^{n_1}\\oplus\\cdots\\oplus\\mathbb{R}^{n_\\ell}$, with $n_i>0$ and spectral radius $\\lambda=\\rho(M)\\in(0,1)$. Let $k\\in\\mathbb{N}$. Write $\\delta_{ji}$ for the integer delay from block $j$ to block $i$. Assume $\\delta_{ii}=0$ and $1\\le\\delta_{ji}\\le k$ for $j\\ne i$.\n\nThe history operator $M^{(\\delta,k)}$ acts on $(x(t),x(t-1),\\ldots,x(t-k))$. It updates the first slot by the rule\n$$\nx_i(t+1)=\\sum_{j=1}^{\\ell}M_{ij}x_j(t-\\delta_{ji})\n$$\nand shifts each of the first $k$ old slots one place back. Spectral radii are computed over $\\mathbb{C}$.\n\n1. Does $\\rho(M^{(\\delta,k)})\\le\\lambda^{1/(k+1)}$ hold for every such choice of blocks, matrix and delays?\n2. If the first bound fails, is there a single function $f\\colon(0,1)\\times\\mathbb{N}\\to(0,1)$ such that $\\rho(M^{(\\delta,k)})\\le f(\\lambda,k)$ for every such choice?\n\nThe target is the disjunction of these two bounds.",
+      "title": "Spectral-radius bounds for asynchronous iteration with positive inter-block delays (Open Problem 6.1)"
+    },
+    "zh": {
+      "contribution": "冻结命题将开放问题 6.1 的两种肯定答案写成析取，明确采用正同步谱半径和正块间延迟的范围。固定的 TrureTuring 反例在该范围内同时否证两问，因此也否证包含该范围的较广全称提问。",
+      "credit": "原题归于 Carlos Ortiz Marrero 和 Stephen J. Young，见 Aksoy 等论文 arXiv:2303.11464v1（2023 年 3 月 20 日）第 6 节第 32 页开放问题 6.1。第 31 页定义历史算子，引理 6.2 处理所有非零块延迟相同的情形。后续形式化反例归于 TrureTuring。",
+      "motivation": "节点间通信延迟可能改变分布式线性迭代的收敛速度。原文询问能否仅用同步谱半径及延迟上界控制延迟算子的谱半径，并保证迭代稳定。",
+      "statement": "设 $M$ 是实方阵，按 $\\mathbb{R}^{n_1}\\oplus\\cdots\\oplus\\mathbb{R}^{n_\\ell}$ 分成 $\\ell\\times\\ell$ 个块，其中 $n_i>0$，且谱半径 $\\lambda=\\rho(M)\\in(0,1)$。设 $k\\in\\mathbb{N}$。令 $\\delta_{ji}$ 为从第 $j$ 块到第 $i$ 块的整数延迟，满足 $\\delta_{ii}=0$，且当 $j\\ne i$ 时有 $1\\le\\delta_{ji}\\le k$。\n\n历史算子 $M^{(\\delta,k)}$ 作用于 $(x(t),x(t-1),\\ldots,x(t-k))$。它按下式更新第一个位置\n$$\nx_i(t+1)=\\sum_{j=1}^{\\ell}M_{ij}x_j(t-\\delta_{ji})\n$$\n并将原状态的前 $k$ 个位置各后移一位。谱半径在复数域 $\\mathbb{C}$ 上计算。\n\n1. 是否对所有这样的分块、矩阵和延迟都有 $\\rho(M^{(\\delta,k)})\\le\\lambda^{1/(k+1)}$？\n2. 若第一问的上界不成立，是否存在同一个函数 $f\\colon(0,1)\\times\\mathbb{N}\\to(0,1)$，使得对所有这样的分块、矩阵和延迟都有 $\\rho(M^{(\\delta,k)})\\le f(\\lambda,k)$？\n\nLean 目标为这两个上界命题的析取。",
+      "title": "异步迭代在正块间延迟下的谱半径上界（开放问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220304-1301-OrtizMarreroYoungAsynchronyBounds61",
+  "review_scope": {
+    "boundary_cases": "A zero cap leaves no admissible positive inter-block delays with multiple blocks. A one-block history has zero local delay. Empty block coordinates have zero radius, excluded by the positive-domain condition. A history cap need only bound all delays.",
+    "correspondence": {
+      "conclusion": "The first question uses a non-strict upper bound lambda^(1/(k+1)). The second requires a single f of lambda and k with range strictly between zero and one and the same upper-bound direction.",
+      "correspondence": "The definitions Vtx, asyncMatrix, radius and Admissible implement the frozen model. Q1 and Q2 preserve the universal data and the outer existential function respectively. wishpool_target_prop is Q1 ∨ Q2.",
+      "definitions": "Finite block coordinates use dependent pairs, delays use ordered source/destination indices, histories use Fin (k+1) with newest slot zero, and spectral radius is taken after complexification.",
+      "hypotheses": "A real square matrix has positive block dimensions, synchronous spectral radius lambda in (0,1), zero local delays and positive remote delays bounded above by k.",
+      "reviewer": "site-review-03MR9_F3AjiibQGWJhjnPrrNCXPKnxLLgxb9qCR-8Bc",
+      "scope": "The manuscript explicitly fixes the common positive interval and positive remote-delay reading of [k]. Its refutation also applies to the broader source model. The p. 33 conjecture for sufficiently small radius and exponent 1/max δ is a separate question.",
+      "source_statement": "Open Problem 6.1 on p. 32 asks for a universal power bound and then a uniform subunit function. The frozen manuscript expressly takes their disjunction on the positive-radius, positive-remote-delay domain."
+    },
+    "dependencies": "Page 31 gives the history operator, and Lemma 6.1 identifies the radius for sufficient history length. The frozen target uses Mathlib finite matrices and complex spectral radius. Lemma 6.2 is credited for the uniform-delay case.",
+    "domains": "All finite real block matrices on the specified index type and natural delay arrays are included subject to Admissible. The second function is total on ℝ × ℕ with its range and bound constrained on (0,1) × ℕ.",
+    "nonvacuity": "The fixed upstream certificate uses two scalar blocks, positive unit remote delays, k = 1 and lambda = 1/2. Its delayed radius is at least 5/4, which violates both proposed upper bounds.",
+    "preparer": "site-publication-b1c1c7ed7b5454193fa8584237a26a7ed1d3562a",
+    "reviewer": "site-review-03MR9_F3AjiibQGWJhjnPrrNCXPKnxLLgxb9qCR-8Bc",
+    "source_sha256": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20",
+    "target_digest": "ce5c29a410d3e8b364695829b5ddcf81ac3b47ce6ab853763330a7e3cdc6b7e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carlos Ortiz Marrero",
+      "Stephen J. Young"
+    ],
+    "locator": "§6 (Price of Asynchrony), Open Problem 6.1, p. 32, both clauses. The history operator is defined on p. 31.",
+    "path": "README.md",
+    "prior_credit": "Ortiz Marrero and Young compute the exact radius for uniform delay on all nonzero blocks in Lemma 6.2 (p. 32). TrureTuring later formalized a counterexample to both alternatives of Open Problem 6.1.",
+    "revision": "b1c1c7ed7b5454193fa8584237a26a7ed1d3562a",
+    "sha256": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20"
+  },
+  "source_digest": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20",
+  "sources": {
+    "README.md": {
+      "sha256": "5de1e14e6275c7a685fb8caafe6fe06a33ddb10941d484cffb1cc49bc160cb20"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ENNReal NNReal\n\n/-- A coordinate is a block index and a coordinate within that block. -/\nabbrev AsynchronySpectralRadius.Vtx {ℓ : ℕ} (n : Fin ℓ → ℕ) := Σ i : Fin ℓ, Fin (n i)\n\n/-- The history state has the newest iterate in slot zero. -/\nnoncomputable def AsynchronySpectralRadius.asyncMatrix {ℓ : ℕ} {n : Fin ℓ → ℕ}\n    (M : Matrix (AsynchronySpectralRadius.Vtx n) (AsynchronySpectralRadius.Vtx n) ℝ)\n    (δ : Fin ℓ → Fin ℓ → ℕ) (k : ℕ) :\n    Matrix (Fin (k + 1) × AsynchronySpectralRadius.Vtx n)\n      (Fin (k + 1) × AsynchronySpectralRadius.Vtx n) ℝ :=\n  fun rp sq =>\n    if rp.1.val = 0 then\n      if sq.1.val = δ sq.2.1 rp.2.1 then M rp.2 sq.2 else 0\n    else if sq.1.val + 1 = rp.1.val ∧ sq.2 = rp.2 then 1 else 0\n\n/-- The spectral radius is taken after extension of scalars to the complex numbers. -/\nnoncomputable def AsynchronySpectralRadius.radius {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (M : Matrix ι ι ℝ) : ℝ≥0∞ :=\n  spectralRadius ℂ (M.map (algebraMap ℝ ℂ))\n\n/-- Nonempty blocks, zero local delay, bounded positive remote delays, and a stable radius. -/\ndef AsynchronySpectralRadius.Admissible (ℓ : ℕ) (n : Fin ℓ → ℕ) (k : ℕ)\n    (M : Matrix (AsynchronySpectralRadius.Vtx n) (AsynchronySpectralRadius.Vtx n) ℝ)\n    (δ : Fin ℓ → Fin ℓ → ℕ) (lambda : ℝ) : Prop :=\n  (∀ i, 0 < n i) ∧ (∀ i, δ i i = 0) ∧\n    (∀ i j, i ≠ j → 1 ≤ δ i j ∧ δ i j ≤ k) ∧\n    0 < lambda ∧ lambda < 1 ∧ AsynchronySpectralRadius.radius M = ENNReal.ofReal lambda\n\n/-- The proposed power bound, uniformly over block arrays and admissible delays. -/\ndef AsynchronySpectralRadius.Q1 : Prop :=\n  ∀ (ℓ : ℕ) (n : Fin ℓ → ℕ) (k : ℕ)\n    (M : Matrix (AsynchronySpectralRadius.Vtx n) (AsynchronySpectralRadius.Vtx n) ℝ)\n    (δ : Fin ℓ → Fin ℓ → ℕ) (lambda : ℝ),\n    AsynchronySpectralRadius.Admissible ℓ n k M δ lambda →\n      AsynchronySpectralRadius.radius (AsynchronySpectralRadius.asyncMatrix M δ k) ≤\n        ENNReal.ofReal (lambda ^ ((1 : ℝ) / (k + 1)))\n\n/-- A uniformly subunit bound depending only on the original radius and maximum delay. -/\ndef AsynchronySpectralRadius.Q2 : Prop :=\n  ∃ f : ℝ → ℕ → ℝ,\n    (∀ lambda k, 0 < lambda → lambda < 1 → 0 < f lambda k ∧ f lambda k < 1) ∧\n    ∀ (ℓ : ℕ) (n : Fin ℓ → ℕ) (k : ℕ)\n      (M : Matrix (AsynchronySpectralRadius.Vtx n) (AsynchronySpectralRadius.Vtx n) ℝ)\n      (δ : Fin ℓ → Fin ℓ → ℕ) (lambda : ℝ),\n      AsynchronySpectralRadius.Admissible ℓ n k M δ lambda →\n        AsynchronySpectralRadius.radius (AsynchronySpectralRadius.asyncMatrix M δ k) ≤ ENNReal.ofReal (f lambda k)\n\n/-- At least one of the two proposed bounds for the price of asynchrony holds. -/\ndef wishpool_target_prop : Prop := AsynchronySpectralRadius.Q1 ∨ AsynchronySpectralRadius.Q2\n",
+    "state": "preparing",
+    "target_digest": "ce5c29a410d3e8b364695829b5ddcf81ac3b47ce6ab853763330a7e3cdc6b7e6"
+  },
+  "target_id": "proposition"
+}
